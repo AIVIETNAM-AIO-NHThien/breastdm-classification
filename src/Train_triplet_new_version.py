@@ -11,7 +11,7 @@ from sklearn.metrics import accuracy_score, roc_auc_score, roc_curve, confusion_
 from sklearn.svm import SVC
 
 # Import data loader và model
-from data_loader_triplet_fix_new import create_dataloaders
+from data_loader_pk import create_dataloaders
 from Fusion_triplet_new import FusionM
 
 # Hàm tính Sensitivity và Specificity 
@@ -78,7 +78,7 @@ elif args.experiment == 'Exp-2':
 else:
     raise ValueError('Unknown experiment')
 
-# Tạo DataLoader (Luôn dùng Triplet)
+
 train_loader, val_loader, test_loader = create_dataloaders(
     root_dir=args.data_root,
     experiment=args.experiment,
@@ -123,7 +123,7 @@ def batch_semihard_triplet_loss(embeddings, labels, margin):
         loss = torch.tensor(0.0, device=embeddings.device, requires_grad=True)
     return loss
 
-# Hàm huấn luyện một epoch (Chỉ dùng Triplet Loss)
+# Hàm huấn luyện một epoch 
 def train_one_epoch(epoch, model, loader, optimizer, device, margin):
     model.train()
     total_loss = 0.0
@@ -204,7 +204,6 @@ def train_with_margin(margin, args, train_loader, val_loader, test_loader, in_ch
     save_dir = os.path.join(args.save_dir, f"margin_{margin}")
     os.makedirs(save_dir, exist_ok=True)
 
-    # Khởi tạo model mới (Đã truyền vit_path chuẩn xác)
     model = FusionM(num_classes=args.num_class,
                     in_c=in_channels,
                     load_vit=args.load_vit,
