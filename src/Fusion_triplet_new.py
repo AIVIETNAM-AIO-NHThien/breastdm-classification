@@ -219,8 +219,8 @@ class FusionM(nn.Module):
         in_c=9,
         load_vit=False,
         embedding_dim=128,
-        dropout_fusion=0.1,
-        dropout_emb=0.3,
+        dropout_fusion=0,
+        dropout_emb=0.1,
         vit_path='./model/vit_base_patch16_224_in21k.pth'
     ):
         super(FusionM, self).__init__()
