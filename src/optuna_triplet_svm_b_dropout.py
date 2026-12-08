@@ -180,7 +180,7 @@ def extract_embeddings(
     embedding_batches = []
     label_batches = []
 
-    with torch.inference_mode():
+    with torch.no_grad():
         for data, target in loader:
             data = data.to(device, non_blocking=True)
             embedding = model(data, return_embedding=True)
