@@ -223,7 +223,7 @@ def extract_embeddings(model, loader, device_local, description):
     embeddings_list = []
     labels_list = []
 
-    with torch.inference_mode():
+    with torch.no_grad():
         for batch_idx, (data, target) in enumerate(loader):
             data = data.to(device_local, non_blocking=True)
             embedding = model(data, return_embedding=True)
