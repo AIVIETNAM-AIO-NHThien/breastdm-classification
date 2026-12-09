@@ -378,7 +378,7 @@ def create_dataloaders(
 
 
 if __name__ == "__main__":
-    root = "/kaggle/input/roi-classification"
+    root = "/content/data/BeastDM_data"
     train_loader, train_eval_loader, val_loader, test_loader = create_dataloaders(
         root_dir=root,
         experiment="Exp-2",
